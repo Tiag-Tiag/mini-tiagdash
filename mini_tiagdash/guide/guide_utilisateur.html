@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mini TiagDash – Guide d'utilisation</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  :root { --ink: #1b2330; --muted: #5b6575; --line: #d9dee6; --accent: #1f4f99; --soft: #eef3fb; --warn: #b4410f; --warn-soft: #fdf1ea; --ok: #1d7a43; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 26pt; margin: 0; letter-spacing: .01em; }
+  h1 span { color: var(--accent); }
+  h2 { break-before: auto; font-size: 14pt; margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h2 .n { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11pt; text-align: center; line-height: 22px; margin-right: 8px; vertical-align: 2px; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; }
+  p { margin: 4px 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.8pt; break-inside: avoid; }
+  th { background: var(--soft); text-align: left; font-weight: 600; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+  ol, ul { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .lead { font-size: 11.5pt; color: var(--muted); margin: 6px 0 14px; max-width: 160mm; }
+  .cover { border-bottom: 4px solid var(--accent); padding-bottom: 12px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .cover small { color: var(--muted); }
+  .box { border-radius: 6px; padding: 8px 12px; margin: 8px 0 10px; break-inside: avoid; }
+  .tip { background: var(--soft); border-left: 4px solid var(--accent); }
+  .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+  .warn b:first-child, .tip b:first-child { display: block; margin-bottom: 2px; }
+  .key { display: inline-block; min-width: 18px; padding: 0 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: #fff; font-weight: 600; font-size: 9.5pt; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .page-break { break-before: page; }
+  .wiring { width: 100%; height: auto; margin: 4px 0 8px; }
+  .footer-note { color: var(--muted); font-size: 8.5pt; margin-top: 14px; border-top: 1px solid var(--line); padding-top: 6px; }
+  .pill { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 9pt; font-weight: 600; color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <h1>Mini <span>TiagDash</span></h1>
+    <div style="font-size:13pt;margin-top:2px">Guide d'installation et d'utilisation</div>
+  </div>
+  <small>Version filaire, avec ou sans bandeau LED</small>
+</div>
+
+<p class="lead">Le Mini TiagDash est un petit écran de bord qui se branche sur le bus CAN de votre calculateur (rusEFI / uaEFI ou MaxxECU). Il affiche le régime, les températures, les pressions et les alarmes, avec en option un shift light de 8 LED. Tout se règle depuis votre téléphone, sans application ni connexion internet.</p>
+
+<h2><span class="n">1</span>Ce que vous avez</h2>
+<table>
+  <tr><th>Élément</th><th>Rôle</th></tr>
+  <tr><td>Le dash (boîtier avec écran, et bandeau LED selon la version)</td><td>Affichage et alarmes</td></tr>
+  <tr><td>Le câble de raccordement</td><td>Alimentation 12 V et liaison CAN avec le calculateur</td></tr>
+  <tr><td>Le bouton déporté sur fil</td><td>Changer de page, mode nuit, réglages</td></tr>
+</table>
+<p>Les deux versions de boîtier ont la même profondeur, 15,6 mm : <b>écran couché</b> 60,4 × 51,2 mm, ou <b>écran droit</b> 64,4 × 65,7 mm. Une prise USB-C, sous le boîtier, sert uniquement aux mises à jour par votre installateur.</p>
+
+<h2><span class="n">2</span>Installation dans la voiture</h2>
+<h3>Emplacement</h3>
+<ul>
+  <li>Choisissez un endroit visible sans quitter la route des yeux (haut de la planche de bord, montant de pare-brise).</li>
+  <li>Fixez le boîtier avec de l'adhésif double face automobile (type 3M VHB) sur une surface propre et dégraissée.</li>
+  <li>Évitez le plein soleil derrière le pare-brise, et que le boîtier gêne la vue ou le déploiement d'un airbag.</li>
+</ul>
+
+<h3>Branchement</h3>
+<svg class="wiring" viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
+  <rect x="10" y="40" width="150" height="110" rx="8" fill="#eef3fb" stroke="#1f4f99" stroke-width="2"/>
+  <text x="85" y="88" text-anchor="middle" font-weight="700" fill="#1b2330">Mini TiagDash</text>
+  <text x="85" y="106" text-anchor="middle" fill="#5b6575">câble de raccordement</text>
+  <line x1="160" y1="60" x2="460" y2="60" stroke="#d1342b" stroke-width="3"/>
+  <line x1="160" y1="85" x2="460" y2="85" stroke="#1b2330" stroke-width="3"/>
+  <line x1="160" y1="110" x2="460" y2="110" stroke="#e0a100" stroke-width="3"/>
+  <line x1="160" y1="135" x2="460" y2="135" stroke="#2a7d3e" stroke-width="3"/>
+  <text x="300" y="54" text-anchor="middle" fill="#1b2330">+12 V</text>
+  <text x="300" y="79" text-anchor="middle" fill="#1b2330">Masse</text>
+  <text x="300" y="104" text-anchor="middle" fill="#1b2330">CAN H</text>
+  <text x="300" y="129" text-anchor="middle" fill="#1b2330">CAN L</text>
+  <rect x="460" y="45" width="210" height="28" rx="5" fill="#fff" stroke="#d9dee6"/>
+  <text x="470" y="64" fill="#1b2330">+12 V <tspan font-weight="700">après contact</tspan> (fusible 2 A)</text>
+  <rect x="460" y="72" width="210" height="28" rx="5" fill="#fff" stroke="#d9dee6"/>
+  <text x="470" y="91" fill="#1b2330">Masse carrosserie ou calculateur</text>
+  <rect x="460" y="97" width="210" height="52" rx="5" fill="#fff" stroke="#d9dee6"/>
+  <text x="470" y="117" fill="#1b2330">Bus CAN du calculateur</text>
+  <text x="470" y="135" fill="#5b6575">(paire torsadée)</text>
+  <text x="10" y="178" fill="#5b6575">Les couleurs du schéma sont indicatives : suivez le repérage de votre câble.</text>
+</svg>
+<ol>
+  <li><b>Coupez le contact</b> avant tout branchement.</li>
+  <li>Reliez le fil <b>+12 V</b> à un +12 V <b>après contact</b>, protégé par un fusible de 2 A. Ainsi, le dash s'éteint avec la voiture et ne vide pas la batterie.</li>
+  <li>Reliez la <b>masse</b> à une bonne masse, de préférence près du calculateur.</li>
+  <li>Reliez <b>CAN H</b> et <b>CAN L</b> aux fils CAN H et CAN L du calculateur (sur MaxxECU : <b>gris = CAN H</b>, <b>rose = CAN L</b>). Gardez les deux fils torsadés ensemble.</li>
+  <li>Faites passer le bouton déporté jusqu'à un endroit accessible au volant.</li>
+</ol>
+<div class="warn box"><b>Important</b>Le bus CAN doit avoir deux résistances de terminaison de 120 Ω, une à chaque bout. Si le dash est le seul appareil ajouté sur le bus, faites vérifier ce point par votre installateur en cas d'erreurs de communication (voir section 9).</div>
+
+
+
+<h2><span class="n">3</span>Régler le calculateur</h2>
+<p>Le dash ne fait qu'écouter : il n'envoie jamais rien au calculateur et ne peut pas le perturber. Le calculateur doit simplement diffuser ses données sur le CAN.</p>
+<table>
+  <tr><th style="width:24%">Calculateur</th><th style="width:22%">Logiciel</th><th>Réglage</th></tr>
+  <tr><td><b>rusEFI / uaEFI</b></td><td>TunerStudio, réglages CAN</td><td>Activer la diffusion CAN rusEFI (broadcast), ID de base <b>512</b>, vitesse <b>500 kbit/s</b>. Graver le réglage dans le calculateur.</td></tr>
+  <tr><td><b>MaxxECU</b></td><td>MTune, CAN outputs</td><td>Choisir le protocole <b>« MaxxECU default » V1.3</b>, vitesse <b>500 kbit/s</b>.</td></tr>
+</table>
+<p>Le dash doit aussi savoir quel calculateur il lit. Il est livré réglé pour l'un des deux. Pour changer, voir la section 7, « Calculateur ».</p>
+
+<h2><span class="n">4</span>Premier démarrage</h2>
+<ol>
+  <li>Mettez le contact. L'écran affiche <b>MINI TIAGDASH</b>, puis le nom du calculateur (rusEFI ou MaxxECU). Avec le bandeau, les LED font un balayage.</li>
+  <li>Appuyez plusieurs fois sur le bouton jusqu'à la page <b>DIAG CAN</b>. Vérifiez :
+    <ul>
+      <li><b>État : OK</b> ;</li>
+      <li><b>Trames/s</b> au-dessus de 0 : les données du calculateur arrivent ;</li>
+      <li><b>Signaux : X/X</b> : toutes les valeurs sont reçues.</li>
+    </ul>
+  </li>
+  <li>Démarrez le moteur : le régime et la température d'eau doivent bouger.</li>
+</ol>
+<div class="tip box"><b>Bon à savoir</b>Une valeur affichée « -- » n'est pas reçue depuis 2 secondes : soit le calculateur ne la mesure pas (capteur absent), soit la liaison CAN est coupée.</div>
+
+<h2><span class="n">5</span>Le bouton</h2>
+<p>Pour une série de clics, enchaînez-les rapidement, en moins d'un tiers de seconde entre deux clics.</p>
+<table>
+  <tr><th style="width:32%">Action</th><th>Effet</th></tr>
+  <tr><td><span class="key">1 clic</span></td><td>Page suivante</td></tr>
+  <tr><td><span class="key">Appui long</span> (environ 1 s)</td><td>Mode nuit : écran et LED moins lumineux (encore un appui long pour revenir)</td></tr>
+  <tr><td><span class="key">3 clics</span> rapides</td><td>Fait tourner l'affichage d'un quart de tour (si le dash est monté de côté)</td></tr>
+  <tr><td><span class="key">5 clics</span> rapides</td><td>Allume ou éteint le WiFi de réglage (section 7)</td></tr>
+  <tr><td><span class="key">7 clics</span> rapides</td><td>Mini-jeu, <b>uniquement à l'arrêt</b> (section 8)</td></tr>
+</table>
+<p>La page affichée, le mode nuit et l'orientation sont mémorisés : au prochain contact, le dash revient comme vous l'avez laissé.</p>
+
+
+
+<h2><span class="n">6</span>Lire l'écran</h2>
+<div class="cols">
+<div>
+<h3>Les pages (réglages d'usine)</h3>
+<table>
+  <tr><th>Page</th><th>Contenu</th></tr>
+  <tr><td>Régime</td><td>Bargraph, régime en grand, température d'eau, AFR</td></tr>
+  <tr><td>Températures</td><td>Eau, huile, air d'admission</td></tr>
+  <tr><td>Pressions</td><td>Turbo, huile, essence</td></tr>
+  <tr><td>Divers</td><td>AFR, batterie, vitesse (ou rapport sur MaxxECU)</td></tr>
+  <tr><td>Diag CAN</td><td>État de la liaison avec le calculateur</td></tr>
+</table>
+</div>
+<div>
+<h3>Les alarmes</h3>
+<p>Un <b>bandeau clignote en bas de l'écran</b> quand une valeur sort de ses limites. Le bandeau LED clignote aussi en rouge. Réglages d'usine :</p>
+<ul>
+  <li>eau au-dessus de 105 °C ;</li>
+  <li>huile au-dessus de 125 °C ;</li>
+  <li>pression d'huile sous 0,8 bar, moteur tournant ;</li>
+  <li>batterie hors de 11,5 à 15,5 V.</li>
+</ul>
+</div>
+</div>
+<h3>Le shift light (version avec bandeau LED)</h3>
+<p>Les LED s'allument une à une quand le régime monte : <span class="pill" style="background:#22a64a">vert</span> puis <span class="pill" style="background:#d99a00">orange</span> puis <span class="pill" style="background:#d1342b">rouge</span>. Quand <b>toutes les LED clignotent</b>, c'est le moment de passer la vitesse. Réglages d'usine : allumage à partir de 3500 tr/min, clignotement à 6500 tr/min. Tout se change par téléphone.</p>
+
+<h2><span class="n">7</span>Régler le dash avec votre téléphone</h2>
+<h3>Se connecter</h3>
+<ol>
+  <li>Voiture <b>à l'arrêt</b>, faites <span class="key">5 clics</span> rapides. L'écran affiche « CONFIG WIFI », avec le nom du réseau et le mot de passe.</li>
+  <li>Sur le téléphone, connectez-vous au WiFi <b>Mini-TiagDash</b>, mot de passe <b>tiagdash</b> (réglage d'usine).</li>
+  <li>Ouvrez le navigateur et tapez <b>192.168.4.1</b> dans la barre d'adresse. Le téléphone peut indiquer « pas d'internet » : c'est normal.</li>
+</ol>
+<h3>Ce que vous pouvez régler</h3>
+<table>
+  <tr><th style="width:24%">Section</th><th>Réglages</th></tr>
+  <tr><td>Calculateur</td><td>Boutons « rusEFI (uaEFI) » ou « MaxxECU » : charge les bons réglages pour votre calculateur</td></tr>
+  <tr><td>Pages</td><td>Jusqu'à 8 pages : ordre, type de page, valeur affichée dans chaque case</td></tr>
+  <tr><td>Alarmes</td><td>Seuil bas et seuil haut pour chaque valeur (case vide = pas d'alarme)</td></tr>
+  <tr><td>Bandeau LED</td><td>Allumé ou non, régimes d'allumage et de clignotement, couleurs, sens de remplissage, luminosité, bouton « Tester »</td></tr>
+  <tr><td>Réglages</td><td>Échelle du compte-tours, luminosité de l'écran, mot de passe WiFi, durée avant coupure du WiFi</td></tr>
+</table>
+<p><b>Version sans bandeau LED :</b> dans la section « Bandeau LED », décochez « Bandeau allumé ».</p>
+<h3>Enregistrer</h3>
+<ul>
+  <li><b>Enregistrer et couper le WiFi</b> : applique vos réglages et éteint le WiFi. C'est le bouton à utiliser en fin de réglage.</li>
+  <li>Le WiFi s'éteint aussi tout seul après 10 minutes sans téléphone connecté.</li>
+  <li><b>Remettre les réglages d'usine</b> : en bas de la page, deux appuis pour confirmer.</li>
+</ul>
+<div class="warn box"><b>Ne touchez pas à la section « Signaux CAN »</b>sauf sur conseil de votre installateur. Elle décrit comment lire les données du calculateur.</div>
+
+
+
+<h2><span class="n">8</span>Le mini-jeu</h2>
+<p>Le dash cache une course de dragster sur 402 m. Elle se lance avec <span class="key">7 clics</span> rapides, <b>uniquement voiture à l'arrêt</b>. En roulant, le dash affiche « JEU À L'ARRÊT » et refuse.</p>
+<ol>
+  <li><b>Écran titre</b> : un clic lance une course.</li>
+  <li><b>Départ</b> : maintenez le bouton pour vous placer. Les feux orange s'allument sur le bandeau… <b>lâchez au vert</b>. Lâcher trop tôt, c'est un faux départ.</li>
+  <li><b>Course</b> : la voiture accélère seule. Chaque clic passe la vitesse suivante. Passez quand les LED <b>clignotent en bleu</b>.</li>
+  <li>Battez l'adversaire pour monter de niveau. Votre record est gardé en mémoire.</li>
+  <li><b>Retour au dash</b> : un appui long (environ 2 s) sur l'écran titre ou de résultat.</li>
+</ol>
+
+<h2><span class="n">9</span>En cas de problème</h2>
+<table>
+  <tr><th style="width:36%">Ce que vous constatez</th><th>Que faire</th></tr>
+  <tr><td>L'écran reste noir</td><td>Vérifiez le fusible, le +12 V après contact et la masse.</td></tr>
+  <tr><td>Toutes les valeurs affichent « -- »</td><td>Page DIAG CAN : si « Trames/s » vaut 0, vérifiez les fils CAN H / CAN L (pas inversés) et la diffusion CAN du calculateur (section 3).</td></tr>
+  <tr><td>Les données arrivent, mais les valeurs restent à « -- »</td><td>Le dash n'est pas réglé pour le bon calculateur : section 7, « Calculateur ».</td></tr>
+  <tr><td>Une seule valeur reste à 0 ou paraît fausse</td><td>Le calculateur ne mesure pas cette valeur (capteur absent). Retirez-la de vos pages (section 7, « Pages »).</td></tr>
+  <tr><td>« Err RX » augmente sur la page DIAG CAN</td><td>Problème de câblage CAN ou de résistances de terminaison : faites vérifier l'installation.</td></tr>
+  <tr><td>L'affichage est couché ou à l'envers</td><td>Faites 3 clics rapides jusqu'à ce qu'il soit droit.</td></tr>
+  <tr><td>Une alarme clignote sans raison</td><td>Ajustez son seuil (section 7, « Alarmes ») ou videz la case pour la désactiver.</td></tr>
+  <tr><td>Les LED restent éteintes</td><td>Section 7, « Bandeau LED » : cochez « Bandeau allumé » et essayez « Tester le bandeau ».</td></tr>
+  <tr><td>L'écran ou les LED éblouissent la nuit</td><td>Appui long pour le mode nuit, ou baissez la luminosité de nuit (section 7).</td></tr>
+  <tr><td>Le réseau « Mini-TiagDash » n'apparaît pas</td><td>Refaites 5 clics rapides : le WiFi s'éteint seul après 10 minutes.</td></tr>
+  <tr><td>Mot de passe WiFi oublié</td><td>Il s'affiche sur l'écran du dash à chaque activation du WiFi.</td></tr>
+  <tr><td>Le dash change de page tout seul</td><td>Vérifiez que le fil du bouton n'est pas pincé ni écrasé.</td></tr>
+  <tr><td>Le dash redémarre au démarrage du moteur</td><td>C'est une chute de tension pendant le démarreur, sans conséquence. Si elle vous gêne, signalez-la à votre installateur.</td></tr>
+</table>
+
+<h2><span class="n">10</span>Caractéristiques</h2>
+<table>
+  <tr><th style="width:36%">Caractéristique</th><th>Valeur</th></tr>
+  <tr><td>Alimentation</td><td>12 V après contact (véhicule), fusible 2 A</td></tr>
+  <tr><td>Consommation</td><td>Moins de 0,2 A</td></tr>
+  <tr><td>Écran</td><td>OLED 1,5 pouce, 128 × 128 points, blanc sur noir</td></tr>
+  <tr><td>Shift light (option)</td><td>8 LED couleur réglables</td></tr>
+  <tr><td>Calculateurs</td><td>rusEFI / uaEFI (broadcast CAN), MaxxECU (protocole par défaut V1.3) ; bus CAN 500 kbit/s</td></tr>
+  <tr><td>Liaison CAN</td><td>Écoute seule : le dash n'envoie jamais rien au calculateur</td></tr>
+  <tr><td>Réglages</td><td>WiFi intégré, depuis n'importe quel téléphone, sans application</td></tr>
+  <tr><td>Dimensions</td><td>60,4 × 51,2 × 15,6 mm (écran couché) ou 64,4 × 65,7 × 15,6 mm (écran droit)</td></tr>
+</table>
+
+<p class="footer-note">Mini TiagDash – guide d'utilisation, version filaire. Le dash affiche des informations d'aide à la conduite : il ne remplace pas les témoins d'origine du véhicule. Ne le réglez pas en roulant.</p>
+</body>
+</html>
