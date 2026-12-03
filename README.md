@@ -24,7 +24,7 @@ Petit tableau de bord CAN pour calculateur **rusEFI (uaEFI)** ou **MaxxECU**, co
 5. [Programmer la carte](#5-programmer-la-carte-arduino-ide)
 6. [Le bouton](#6-le-bouton)
 7. [Launch control (WATATA)](#7-launch-control-depuis-le-dash-watata)
-8. [Réglages par WiFi](#8-réglages-par-wifi)
+8. [Réglages par WiFi](#8-réglages-par-wifi) — [procédure de connexion détaillée](docs/connexion_wifi.md)
 9. [Boîtiers imprimés en 3D](#9-boîtiers-imprimés-en-3d)
 
 ---
@@ -170,6 +170,8 @@ Le dash envoie la trame CAN **`0x6A0`** toutes les 100 ms (octet 0 = 1 actif / 0
 Si le calculateur ne reçoit plus la trame pendant 0,5 s, le script coupe le launch. Testé avec le firmware uaEFI du 12/08/2026.
 
 ## 8. Réglages par WiFi
+
+Procédure complète, pas à pas, avec dépannage : **[docs/connexion_wifi.md](docs/connexion_wifi.md)**.
 
 1. **5 clics** : l'écran affiche le réseau **`Mini-TiagDash`** et son mot de passe (`tiagdash` par défaut : change-le).
 2. Connecte ton téléphone, puis ouvre **http://192.168.4.1**.
