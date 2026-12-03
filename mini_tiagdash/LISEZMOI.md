@@ -75,7 +75,7 @@ Trois pièces : `coque.stl`, `couvercle.stl` et `diffuseur.stl`. Imprime le diff
 
 **Côté dash.** Tant que le launch est actif (bouton tenu) :
 - « WATATA ACTIVE » s'affiche en gros. Aucun message au relâchement ;
-- les **4 LED du milieu clignotent en rouge**. Une alarme reste prioritaire sur le bandeau.
+- les **3 LED de chaque côté de l'écran clignotent en rouge**. Une alarme reste prioritaire sur le bandeau.
 
 Le launch ne reste actif que tant que tu tiens le bouton : il s'arme après 0,25 s d'appui (`LAUNCH_HOLD_MS`) et se coupe dès que tu le lâches. Le dash n'ajoute aucune autre condition : la vitesse, le régime et le papillon sont gérés par la uaEFI (Speed Threshold, etc.).
 

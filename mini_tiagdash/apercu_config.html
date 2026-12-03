@@ -234,8 +234,8 @@ body.td-page{margin:0;background:#0f141b}
     ["alarm", "Clignote en rouge sur alarme", "check"],
     ["count", "Nombre de LED", "int", { min: 1, max: 16 }],
   ];
-  const LED_DEFAULT = { on: true, alarm: true, count: 8, mode: "lr", sig: 0, min: 3500, max: 6300, flash: 6500,
-    c1: "#00ff00", c2: "#ffb000", c3: "#ff0000", z2: 4, z3: 6, bri_day: 40, bri_night: 6 };
+  const LED_DEFAULT = { on: true, alarm: true, count: 16, mode: "out", sig: 0, min: 3500, max: 6300, flash: 6500,
+    c1: "#00ff00", c2: "#ffb000", c3: "#ff0000", z2: 6, z3: 12, bri_day: 40, bri_night: 6 };
 
   let cfg = null, dirty = false;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

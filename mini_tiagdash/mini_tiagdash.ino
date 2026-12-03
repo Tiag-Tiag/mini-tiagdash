@@ -83,7 +83,7 @@
 #define LAUNCH_CAN_ID       0x6A0    // trame envoyee au calculateur (meme ID dans le script Lua)
 #define LAUNCH_TX_MS        100
 #define LAUNCH_HOLD_MS      250      // 2e appui tenu ce temps-la (apres 1 clic) -> launch actif
-#define LAUNCH_LED_COLOR    0xFF0000 // launch arme : les 4 LED du milieu clignotent en rouge
+#define LAUNCH_LED_COLOR    0xFF0000 // launch : les 3 LED de chaque cote de l'ecran clignotent en rouge
 #define LAUNCH_BLINK_MS     200
 #define I2C_CLOCK           800000   // 400000 si l'ecran fait des artefacts
 #define LONG_PRESS_MS       700
@@ -320,8 +320,8 @@ static bool configFromJson(JsonVariantConst j, Config &c, String &err) {
   LedCfg &L = c.led;
   L.on    = l["on"] | true;
   L.alarm = l["alarm"] | true;
-  L.count = constrain((int)(l["count"] | 8), 1, LED_MAX);
-  const char *m = l["mode"] | "lr";
+  L.count = constrain((int)(l["count"] | 16), 1, LED_MAX);   // 2 bandeaux de 8 (facade 1DIN)
+  const char *m = l["mode"] | "out";                          // regime : des exterieurs vers le centre
   L.mode  = !strcmp(m, "rl") ? LM_RL : !strcmp(m, "out") ? LM_OUT : LM_LR;
   int ls  = l["sig"] | (int)c.rpmSig;
   L.sig   = (ls >= 0 && ls < c.nSignals) ? ls : -1;
@@ -331,8 +331,8 @@ static bool configFromJson(JsonVariantConst j, Config &c, String &err) {
   L.c1 = parseColor(l["c1"] | "#00ff00", 0x00ff00);
   L.c2 = parseColor(l["c2"] | "#ffb000", 0xffb000);
   L.c3 = parseColor(l["c3"] | "#ff0000", 0xff0000);
-  L.z2 = constrain((int)(l["z2"] | 4), 0, (int)L.count);
-  L.z3 = constrain((int)(l["z3"] | 6), (int)L.z2, (int)L.count);
+  L.z2 = constrain((int)(l["z2"] | 6), 0, (int)L.count);    // 16 LED de l'exterieur vers le centre :
+  L.z3 = constrain((int)(l["z3"] | 12), (int)L.z2, (int)L.count);   // 3 vertes, 3 jaunes, 2 rouges par bandeau
   L.briDay   = constrain((int)(l["bri_day"] | 40), 1, 255);
   L.briNight = constrain((int)(l["bri_night"] | 6), 1, 255);
   return true;
@@ -849,7 +849,7 @@ static void drawPageDiag() {
   drawCentered(12, "DIAG CAN");
   u8g2.drawHLine(0, 15, 128);
   u8g2.setFont(u8g2_font_6x12_tr);
-  snprintf(buf, sizeof buf, "Etat: %s %s", canOk ? canStateName() : "ERREUR", CAN_LISTEN_ONLY ? "(ecoute)" : "");
+  snprintf(buf, sizeof buf, "Etat: %s %s", canOk ? canStateName() : "ERREUR", (CAN_LISTEN_ONLY && !LAUNCH_CAN) ? "(ecoute)" : "(emet)");
   u8g2.drawStr(2, 30, buf);
   snprintf(buf, sizeof buf, "Bus: %u kbit/s", cfg.bitrate);
   u8g2.drawStr(2, 45, buf);
@@ -920,6 +920,21 @@ static void drawLaunchBanner() {
 Adafruit_NeoPixel strip(LED_MAX, PIN_LED, NEO_GRB + NEO_KHZ800);
 static uint32_t ledTestUntil = 0;
 
+// Facade 1DIN : chaque bandeau est cable avec sa 1re LED cote ecran. On retourne chaque moitie
+// juste avant l'envoi, pour que l'index 0 soit le bord gauche et le dernier le bord droit.
+// Mettre 0 si les bandeaux sont cables bord gauche -> ecran -> bord droit.
+#define LED_BAR_REVERSE 1
+
+static void ledShow() {
+#if LED_BAR_REVERSE
+  uint8_t *p = strip.getPixels();                 // 3 octets par LED (GRB)
+  int n = cfg.led.count, h = n / 2;
+  auto swapPx = [&](int a, int b) { for (int k = 0; k < 3; ++k) { uint8_t x = p[3*a + k]; p[3*a + k] = p[3*b + k]; p[3*b + k] = x; } };
+  for (int i = 0; i < h / 2; ++i) { swapPx(i, h - 1 - i); swapPx(h + i, 2*h - 1 - i); }
+#endif
+  strip.show();
+}
+
 // couleur de la marche k (0..steps-1) selon les zones
 static uint32_t ledZoneColor(int k, int steps) {
   const LedCfg &L = cfg.led;
@@ -938,6 +953,20 @@ static void ledFill(int lit) {
     if (L.mode == LM_OUT) { strip.setPixelColor(k, c); strip.setPixelColor(n - 1 - k, c); }
     else strip.setPixelColor(L.mode == LM_RL ? n - 1 - k : k, c);
   }
+}
+
+// comme ledFill, mais la marche en cours s'allume progressivement (fondu)
+static void ledFillF(float level) {
+  const LedCfg &L = cfg.led;
+  int n = L.count, steps = L.mode == LM_OUT ? (n + 1) / 2 : n;
+  int full = (int)level;
+  ledFill(full);
+  float f = level - full;
+  if (full >= steps || f <= 0.02f) return;
+  uint32_t c = ledZoneColor(full, steps);
+  c = ((uint32_t)(((c >> 16) & 0xFF) * f) << 16) | ((uint32_t)(((c >> 8) & 0xFF) * f) << 8) | (uint32_t)((c & 0xFF) * f);
+  if (L.mode == LM_OUT) { strip.setPixelColor(full, c); strip.setPixelColor(n - 1 - full, c); }
+  else strip.setPixelColor(L.mode == LM_RL ? n - 1 - full : full, c);
 }
 
 static void ledAll(uint32_t c) {
@@ -962,10 +991,10 @@ static void ledUpdate() {
     int s = L.sig >= 0 ? L.sig : cfg.rpmSig;
     if (alarm) {
       if ((now / 250) % 2) ledAll(L.c3);                            // alarme : rouge clignotant
-    } else if (launchArmed) {                                       // launch arme : 4 LED du milieu
+    } else if (launchArmed) {                                       // launch : 3 LED de chaque cote de l'ecran
       if ((now / LAUNCH_BLINK_MS) % 2) {
-        int a = n / 2 - 2 < 0 ? 0 : n / 2 - 2;
-        for (int i = a; i < a + 4 && i < n; ++i) strip.setPixelColor(i, LAUNCH_LED_COLOR);
+        int a = n / 2 - 3 < 0 ? 0 : n / 2 - 3;
+        for (int i = a; i < a + 6 && i < n; ++i) strip.setPixelColor(i, LAUNCH_LED_COLOR);
       }
     } else if (valid(s)) {
       float v = st[s].v;
@@ -975,11 +1004,11 @@ static void ledUpdate() {
         int steps = L.mode == LM_OUT ? (n + 1) / 2 : n;
         float frac = (v - L.min) / (L.max - L.min);
         if (frac > 1) frac = 1;
-        ledFill((int)ceilf(frac * steps));
+        ledFillF(frac * steps);                                     // fondu sur la LED en cours
       }
     }
   }
-  strip.show();
+  ledShow();
 }
 
 // petite animation au demarrage
@@ -989,9 +1018,9 @@ static void ledBoot(uint32_t t) {
   strip.setBrightness(night ? L.briNight : L.briDay);
   if (L.on && t < 1100) {
     int steps = L.mode == LM_OUT ? (L.count + 1) / 2 : L.count;
-    ledFill((int)(t * steps / 600) + 1);
+    ledFillF(t * steps / 600.0f + 0.3f);
   }
-  strip.show();
+  ledShow();
 }
 
 static void render() {
