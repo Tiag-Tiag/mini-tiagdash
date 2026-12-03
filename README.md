@@ -4,6 +4,8 @@ Petit tableau de bord CAN pour **rusEFI (uaEFI)** et **MaxxECU**, construit auto
 
 > **Statut : prototype fonctionnel.** Testé sur l'établi et en simulation, pas encore testé en voiture.
 
+> 🇬🇧 **Version anglaise :** [mini-tiagdash_EN](https://github.com/Tiag-Tiag/mini-tiagdash_EN)
+
 | Façade 1DIN (à la place du poste radio) | Boîtier écran couché | Boîtier écran debout |
 |:---:|:---:|:---:|
 | ![Façade 1DIN](images/1din_rendu.png) | ![Écran couché](images/couche_rendu.png) | ![Écran debout](images/debout_rendu.png) |
