@@ -24,7 +24,7 @@ Petit tableau de bord CAN pour calculateur **rusEFI (uaEFI)** ou **MaxxECU**, co
 5. [Programmer la carte](#5-programmer-la-carte-arduino-ide)
 6. [Le bouton](#6-le-bouton)
 7. [Launch control (WATATA)](#7-launch-control-depuis-le-dash-watata)
-8. [Réglages par WiFi](#8-réglages-par-wifi) — [procédure de connexion détaillée](docs/connexion_wifi.md)
+8. [Réglages par WiFi](#8-réglages-par-wifi)
 9. [Boîtiers imprimés en 3D](#9-boîtiers-imprimés-en-3d)
 
 ---
@@ -48,15 +48,15 @@ images/                   images de ce README
 
 ## 2. Matériel
 
-| Pièce | Détail |
-|---|---|
-| Microcontrôleur | ESP32-C3 SuperMini |
-| Écran | OLED SH1107 1,5" 128 × 128, version **I²C 4 broches** |
-| Transceiver CAN | Module SN65HVD230 (3,3 V), par exemple le petit module 16,1 × 14,5 mm |
-| Bandeau LED | 1 barre de 8 LED WS2812, ou 2 barres chaînées (16 LED) pour la façade 1DIN |
-| Bouton | Bouton-poussoir (2 fils), **ou** capteur tactile **TTP223** caché derrière la façade 1DIN |
-| Alimentation | Convertisseur 12 V → 5 V, 1 A minimum, par exemple le **Mini 560 version 5 V** |
-| Divers | Résistance 330 Ω sur la ligne de données des LED, fusible 1 A sur le +12 V |
+| Pièce | Détail | Où acheter |
+|---|---|---|
+| Microcontrôleur | ESP32-C3 SuperMini | [Amazon (lot de 2)](https://www.amazon.fr/dp/B0HP3QZZBG) |
+| Écran | OLED SH1107 1,5" 128 × 128, version **I²C 4 broches** | |
+| Transceiver CAN | Module SN65HVD230 / VP230 (3,3 V), petit module 16,1 × 14,5 mm | [Amazon (lot de 5)](https://www.amazon.fr/dp/B0CPJ6HW9K) |
+| Bandeau LED | Barre de 8 LED WS2812B (1 barre, ou 2 chaînées pour la façade 1DIN) | [Amazon (lot de 6)](https://www.amazon.fr/dp/B0GYV9BNZS) |
+| Bouton | Capteur tactile **TTP223** caché derrière la façade 1DIN, **ou** bouton-poussoir (2 fils) | [Amazon TTP223 (lot de 5)](https://www.amazon.fr/dp/B0HPGLF5WS) |
+| Alimentation | Convertisseur **Mini 560 version 5 V** (12 V → 5 V) | [Amazon (lot de 6)](https://www.amazon.fr/dp/B0H982LHPP) |
+| Divers | Résistance 330 Ω sur la ligne de données des LED, fusible 1 A sur le +12 V | |
 
 ## 3. Branchements
 
@@ -170,8 +170,6 @@ Le dash envoie la trame CAN **`0x6A0`** toutes les 100 ms (octet 0 = 1 actif / 0
 Si le calculateur ne reçoit plus la trame pendant 0,5 s, le script coupe le launch. Testé avec le firmware uaEFI du 12/08/2026.
 
 ## 8. Réglages par WiFi
-
-Procédure complète, pas à pas, avec dépannage : **[docs/connexion_wifi.md](docs/connexion_wifi.md)**.
 
 1. **5 clics** : l'écran affiche le réseau **`Mini-TiagDash`** et son mot de passe (`tiagdash` par défaut : change-le).
 2. Connecte ton téléphone, puis ouvre **http://192.168.4.1**.
