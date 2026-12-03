@@ -2,6 +2,8 @@
 
 [← Retour au README](../README.md)
 
+Version PDF à imprimer : [Mini_TiagDash_procedure_connexion_WiFi.pdf](Mini_TiagDash_procedure_connexion_WiFi.pdf)
+
 ## Avant de commencer
 
 Le dash crée son propre réseau WiFi : pas besoin de box ni d'internet. Il faut juste le dash allumé (contact mis) et un téléphone ou un PC avec le WiFi.
