@@ -34,10 +34,10 @@ Petit tableau de bord CAN pour calculateur **rusEFI (uaEFI)** ou **MaxxECU**, co
 |---|---|
 | Microcontrôleur | ESP32-C3 SuperMini |
 | Écran | OLED SH1107 1,5" 128 × 128, version **I²C 4 broches** (GND, VCC, SCL, SDA) |
-| Transceiver CAN | Module SN65HVD230 (3,3 V), par exemple le Waveshare |
-| Bandeau LED | Barre de 8 LED WS2812 (NeoPixel Stick 8) |
-| Bouton | Bouton-poussoir normalement ouvert, 2 fils |
-| Alimentation | Petit convertisseur (buck) 12 V → 5 V, 1 A minimum |
+| Transceiver CAN | Module SN65HVD230 (3,3 V), par exemple le petit module 16,1 × 14,5 mm (CANL CANH CRX CTX GND 3V3) |
+| Bandeau LED | 1 ou 2 barres de 8 LED WS2812 (NeoPixel Stick 8) : 2 barres chaînées (16 LED) sur la façade 1DIN |
+| Bouton | Bouton-poussoir normalement ouvert (2 fils), **ou** capteur tactile TTP223 caché derrière la façade 1DIN |
+| Alimentation | Convertisseur (buck) 12 V → 5 V, 1 A minimum, par exemple le **Mini 560 version 5 V** |
 | Divers | Résistance 330 Ω (ligne de données des LED), fusible 1 A sur le +12 V |
 
 Avec la carte électronique du dossier [`pcb/`](pcb/), il ne reste plus que la SuperMini, l'écran, le bandeau et le bouton : l'alimentation 12 V, le CAN et les connecteurs sont sur la carte.
@@ -78,6 +78,7 @@ Avec la carte électronique du dossier [`pcb/`](pcb/), il ne reste plus que la S
 | SN65HVD230 | CRX | **GPIO 0** |
 | SN65HVD230 | CANH / CANL | bus CAN du calculateur |
 | Bouton | une patte / l'autre | **GPIO 3** / **G** (pull-up interne, rien à ajouter) |
+| Bouton tactile TTP223 | VCC / GND / I/O | **3V3** / **G** / **GPIO 3**, avec le **pont A soudé** (pont B ouvert) |
 | Bandeau LED | 5V / GND | sortie 5 V du buck / GND |
 | Bandeau LED | DIN | **GPIO 10**, à travers une résistance de 330 Ω |
 
@@ -168,7 +169,7 @@ Pendant le jeu, le bouton ne sert qu'au jeu : pas de mode nuit, pas de changemen
 
 Tu fais **1 clic, puis tu rappuies et tu maintiens**. Au bout de 0,25 s, le launch s'active :
 - « **WATATA ACTIVE** » s'affiche en gros ;
-- les **4 LED du milieu clignotent en rouge**.
+- les **3 LED de chaque côté de l'écran clignotent en rouge**.
 
 **Tu lâches le bouton : le launch est coupé.**
 
@@ -208,6 +209,15 @@ Les fichiers source sont en OpenSCAD (`.scad`), et les STL sont prêts à imprim
 |---|---|
 | [`mini_tiagdash/boitier/`](mini_tiagdash/boitier/) | Écran debout, bandeau LED au-dessus avec diffuseur |
 | [`mini_tiagdash/boitier_ecran_couche/`](mini_tiagdash/boitier_ecran_couche/) | Ultra compact : écran couché à 90° (3 clics), LED sans diffuseur |
+| [`mini_tiagdash/boitier_1din/`](mini_tiagdash/boitier_1din/) | **Façade 1DIN** qui se clipse à la place du poste radio : écran couché au centre, 2 bandeaux de 8 LED, bouton tactile caché, Mini 560 et module CAN sur le dos |
+
+![Façade 1DIN](mini_tiagdash/boitier_1din/vue_facade.png)
+
+**Façade 1DIN** :
+- Elle rentre dans un trou ISO de 182 × 53 mm. Le cadre déborde de 3 mm tout autour. 4 clips s'accrochent derrière le plastique de la planche (`panel_t`, 2 mm par défaut).
+- Imprime d'abord `test_clip.stl` (3 clips pour 1,6 / 2,0 / 2,5 mm), `test_cadre.stl` et `test_touch.stl`, puis la `facade.stl` face avant sur le plateau. Le PETG est conseillé pour les clips.
+- Le dos se visse avec 6 vis M2 × 6. L'USB-C de la C3 est accessible par une fente dans le bas, façade sortie.
+- Bandeaux : le DOUT du gauche va au DIN du droit. Sur la page web : 16 LED, « Extérieurs → centre ». Le régime affiche 3 vertes, 3 jaunes et 2 rouges par bandeau (zones 6 et 12), avec un fondu sur la LED en cours. Si tes bandeaux sont câblés bord → écran → bord, mets `LED_BAR_REVERSE 0` dans le `.ino`.
 
 ![Boîtier écran couché](mini_tiagdash/boitier_ecran_couche/vue_facade.png)
 
@@ -239,6 +249,7 @@ mini_tiagdash/            programme Arduino (dossier a ouvrir dans l'IDE)
   guide/                  guide utilisateur (PDF)
   boitier/                boitier ecran debout (STL + SCAD)
   boitier_ecran_couche/   boitier compact ecran couche (STL + SCAD)
+  boitier_1din/           facade 1DIN a clipser a la place du poste radio (STL + SCAD)
   LISEZMOI.md             notes detaillees
 pcb/                      carte electronique : generateur, Gerber, BOM, KiCad, vues 3D
 ```
